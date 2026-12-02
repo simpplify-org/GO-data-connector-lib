@@ -1,11 +1,12 @@
-> **Status: ativo — biblioteca compartilhada dos serviços Go (não roda sozinha)**
+> **Status: em manutenção mínima (congelada) — biblioteca compartilhada, ainda **em uso** por serviços ativos. Não excluir.**
 >
-> Biblioteca Go (`github.com/simpplify-org/GO-data-connector-lib`) importada pelos microsserviços da Simpplify; não tem contêiner nem deploy. Última mudança: `firstaccessinvite` (envio do convite de primeiro acesso por SES), PR #24 de 18/11/2026. Revisado em 02/12/2026.
+> Biblioteca Go (`github.com/simpplify-org/GO-data-connector-lib`) importada pelos microsserviços; não tem contêiner nem deploy. **Não recebe novas funcionalidades**: a Simpplify está migrando tudo para o monólito (`simpp-monolito`). Última mudança: `firstaccessinvite` (envio do convite de primeiro acesso por SES), PR #24 de 18/11/2026. Revisado em 02/12/2026.
 >
+> - **Por que não está descontinuada:** os `go.mod` de `simpplify-org` (lidos em 02/12/2026) mostram **7 serviços ativos** que a importam: `GO-fidc-service`, `GO-contact-service`, `GO-auth-service`, `GO-signflow-service`, `GO-bdr-webhook` (todos essenciais do Orbeo, em operação), `GO-user-first-access-service` e `GO-crm-service` (CRM Nexum, em produção). Os outros importadores são descontinuados ou vão ser excluídos (`GO-simpplify`, `GO-user-service`, `GO-anticipation-hub-service`, `GO-eam-service`, `GO-email-service`, `GO-imap-service`, `GO-lms-service`, `GO-nfe-validator-service`, `GO-provider-to-user-service`).
+> - **O repositório precisa continuar público e intacto:** os serviços fixam a lib por commit (pseudo-versão), e o `go build` baixa o código daqui. Excluir, tornar privado ou reescrever a `main` quebra o build deles. Mescle sem squash.
+> - **Quando poderá ser descontinuada:** quando `fidc`, `contact`, `auth`, `signflow`, `bdr-webhook`, `user-first-access` e `crm` deixarem de importá-la (ou forem para o monólito). Rever esta lista antes.
 > - **Pacotes:** `queue` (SQS), `conn` (conexão com bancos), `call` (HTTP), `bucket` (S3), `email` (SendGrid/SMTP), `firstaccessinvite` (SES com fallback), `whatsapp` (Twilio), `slack` (relatório de erros) e `tracer` (OpenTelemetry por gRPC). Os quatro últimos ainda não têm seção própria neste README.
-> - **Quem usa (go.mod, verificado em 02/12/2026):** `GO-fidc-service`, `GO-contact-service`, `GO-auth-service`, `GO-signflow-service`, `GO-user-service`, `GO-user-first-access-service`, `GO-bdr-webhook`, `GO-crm-service` e `GO-simpplify`, além de repositórios que vão ser excluídos (`GO-anticipation-hub-service`, `GO-eam-service`, `GO-email-service`, `GO-imap-service`, `GO-lms-service`, `GO-nfe-validator-service` e `GO-provider-to-user-service`). A lista pode estar incompleta.
-> - **Sem tags de versão:** os serviços fixam a biblioteca por commit (por exemplo, `a12b10778b22` no convite do Orbeo). **Não apague nem reescreva commits da `main`**: o build dos consumidores quebraria. Mescle sem squash.
-> - **Em aberto:** 0 issues e 0 PRs; 8 branches além da `main`, a conferir (algumas parecem já mescladas).
+> - **Em aberto:** 0 issues; 8 branches além da `main`, a conferir (algumas parecem já mescladas).
 
 # Documentação GO-data-connector-lib
 
