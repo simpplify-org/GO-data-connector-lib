@@ -1,3 +1,13 @@
+> **Status: ativo — faz parte do ecossistema do Orbeo**
+>
+> Biblioteca Go (`github.com/simpplify-org/GO-data-connector-lib`) importada pelos microsserviços; não tem contêiner nem deploy. A maior parte dos serviços que a importam é do **Orbeo**; a Simpplify está migrando o resto para o monólito (`simpp-monolito`), então hoje ela só recebe o que o Orbeo precisa. Última mudança: `firstaccessinvite` (envio do convite de primeiro acesso por SES), PR #24 de 18/11/2026. Revisado em 02/12/2026.
+>
+> - **Por que está ativa:** os `go.mod` de `simpplify-org` (lidos em 02/12/2026) mostram **6 serviços ativos** que a importam: `GO-fidc-service`, `GO-contact-service`, `GO-auth-service`, `GO-signflow-service` e `GO-bdr-webhook` (todos essenciais do Orbeo, em operação) e `GO-crm-service` (CRM Nexum, em produção). Os outros importadores são descontinuados ou vão ser excluídos (`GO-simpplify`, `GO-user-service`, `GO-user-first-access-service`, `GO-anticipation-hub-service`, `GO-eam-service`, `GO-email-service`, `GO-imap-service`, `GO-lms-service`, `GO-nfe-validator-service` e `GO-provider-to-user-service`).
+> - **O repositório precisa continuar público e intacto:** os serviços fixam a lib por commit (pseudo-versão), e o `go build` baixa o código daqui. Excluir, tornar privado ou reescrever a `main` quebra o build deles. Mescle sem squash.
+> - **Quando poderá ser descontinuada (só depois de tudo isso):** quando `fidc`, `contact`, `auth`, `signflow`, `bdr-webhook` e `crm` deixarem de importá-la (ou forem para o monólito). Rever esta lista antes.
+> - **Pacotes:** `queue` (SQS), `conn` (conexão com bancos), `call` (HTTP), `bucket` (S3), `email` (SendGrid/SMTP), `firstaccessinvite` (SES com fallback), `whatsapp` (Twilio), `slack` (relatório de erros) e `tracer` (OpenTelemetry por gRPC). Os quatro últimos ainda não têm seção própria neste README.
+> - **Em aberto:** 0 issues; 8 branches além da `main`, a conferir (algumas parecem já mescladas).
+
 # Documentação GO-data-connector-lib
 
 ## Descrição Geral
