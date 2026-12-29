@@ -43,11 +43,11 @@ const (
 )
 
 // Subject é o assunto do e-mail do convite, igual para SES e para o fallback.
-const Subject = "Bem-vindo à Orbeo - Suas Credenciais de Acesso"
+const Subject = "Bem-vindo à Orbeu - Suas Credenciais de Acesso"
 
 // DefaultReceiverName é o nome de destinatário usado no fallback quando Invite.ReceiverName
 // não é informado.
-const DefaultReceiverName = "Orbeo"
+const DefaultReceiverName = "Orbeu"
 
 // ErrNotRecorded indica que o e-mail FOI enviado pelo SES, mas o registro do envio falhou.
 // Quem recebe esse erro não deve tentar outro canal (o convite já chegou ao SES): só logar.
